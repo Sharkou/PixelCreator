@@ -14,7 +14,22 @@ Pixel Creator keeps your project in **this browser, on this machine**
 - using a different browser, or a different machine.
 
 There is no server-side copy, because there is no server. **Export** is the backup:
-*Share ▸ Export game…* ([how](preview-and-sharing.md#export)).
+*Share ▸ Export game…* ([how](preview-and-sharing.md#export)). If you have an exported file,
+*Projects ▸ Import project…* brings the project back.
+
+## My file was not imported
+
+The menu says why:
+
+| What you see | What it means |
+|---|---|
+| "This is not a Pixel Creator file" | It is not a `.pxgame.json` export, or the file is cut short |
+| "This version cannot read that file" | It comes from a newer Pixel Creator, or it is damaged. The browser console (`F12`) has the detail |
+| "There is nothing in it to open" | The exported project was empty |
+| "This browser is not keeping projects" | See below. The import would be lost straight away |
+| "This browser could not store it" | Usually a full storage quota |
+
+Nothing is added when an import is refused, and your other projects are not touched.
 
 ## "This browser is not keeping projects"
 

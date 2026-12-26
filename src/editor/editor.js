@@ -34,6 +34,7 @@ import { ResourceKind, loadComponentDefinitions } from '../project/mod.js';
 import { createDefinitions } from './project/definitions.js';
 import { createSession, resolves } from './project/session.js';
 import { createAutosave } from './project/autosave.js';
+import { ImportError, ImportIssue } from './project/import.js';
 import { LAST_OPENED, NEW_PROJECT, openLibrary } from './project/library.js';
 import { Transport, TransportState } from './transport.js';
 import { exportGame, openPreview } from './preview.js';
@@ -44,6 +45,7 @@ import { installDocumentStyles, sheet } from './ui/styles.js';
 import { el, fill } from './ui/element.js';
 import { isEditing } from './ui/focus.js';
 import { icon } from './ui/icons.js';
+import { pickFile } from './ui/file.js';
 import { openMenu } from './ui/menu.js';
 import { DropZone, describePayload } from './dnd/payload.js';
 import { createDragGhost } from './ui/drag-ghost.js';
@@ -920,6 +922,34 @@ function titlebar(scene, layout, workspace, projects = null) {
         }, { label: 'sharing' })
     }, icon('share'));
 
+    // A PROJECT IS A DOCUMENT, AND OPENING ONE IS OPENING A DOCUMENT. Rebuilding the shell in
+    // place would mean rebinding every window, every history and every registry; reloading
+    // the page with the choice remembered is what a browser is for, and it is the same path a
+    // creator takes tomorrow morning.
+    const openProject = id => {
+        globalThis.localStorage?.setItem(LAST_OPENED, id);
+        globalThis.location?.reload?.();
+    };
+
+    // A REFUSAL IS SAID WHERE THE GESTURE WAS MADE (ADR-0073 §4): a creator restoring a backup
+    // has no reason to be looking at a developer console.
+    const importProject = async () => {
+        const file = await pickFile({ accept: '.json,application/json' });
+        if (!file) return;
+
+        try {
+            const { id } = await projects.importFile(await file.text());
+            openProject(id);
+        } catch (error) {
+            console.warn('[project] the file was not imported:', error, error.cause ?? '');
+            const reason = error instanceof ImportError ? error.message : ImportIssue.UNREADABLE;
+            openMenu(library, [
+                { heading: 'Not imported' },
+                { id: 'reason', label: reason, icon: 'info' }
+            ], () => {}, { label: 'import' });
+        }
+    };
+
     // THE TWO VERBS AN EDITOR CANNOT DO WITHOUT ONCE ANYTHING PERSISTS (ADR-0065 §4). New,
     // and the list of what is already here — no dashboard, no thumbnails, no folders of
     // projects. It hangs off the product mark because that is where every editor of this
@@ -933,6 +963,8 @@ function titlebar(scene, layout, workspace, projects = null) {
             const items = [{ heading: 'Project' }, { id: '@new', label: 'New Project', icon: 'plus' }];
 
             if (projects) {
+                items.push({ id: '@import', label: 'Import project…', icon: 'folder' });
+
                 const held = await projects.projects();
                 const current = workspace?.project?.id ?? null;
 
@@ -955,16 +987,15 @@ function titlebar(scene, layout, workspace, projects = null) {
 
             openMenu(library, items, choice => {
                 if (choice === '@volatile') return;
-                // A PROJECT IS A DOCUMENT, AND OPENING ONE IS OPENING A DOCUMENT. Rebuilding
-                // the shell in place would mean rebinding every window, every history and
-                // every registry; reloading the page with the choice remembered is what a
-                // browser is for, and it is the same path a creator takes tomorrow morning.
+                if (choice === '@import') {
+                    importProject();
+                    return;
+                }
                 // `New Project` REMEMBERS THAT IT WAS ASKED FOR (ADR-0069 §6). Removing the
                 // key instead said "no preference", and no preference means "the most
                 // recently modified one" — so the button reopened the project it was
                 // pressed in.
-                globalThis.localStorage?.setItem(LAST_OPENED, choice === '@new' ? NEW_PROJECT : choice);
-                globalThis.location?.reload?.();
+                openProject(choice === '@new' ? NEW_PROJECT : choice);
             }, { label: 'projects' });
         }
     }, icon('folder'));

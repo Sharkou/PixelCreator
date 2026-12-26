@@ -1,7 +1,7 @@
 # Architecture overview
 
 This page is a **map**, not the specification. The specification is
-[ARCHITECTURE.md](../ARCHITECTURE.md) and the 72
+[ARCHITECTURE.md](../ARCHITECTURE.md) and the 73
 [ADRs](../decisions/), both authoritative. What follows orients you in the
 code and tells you which document or ADR settles each subject, so you do not have to read
 eight thousand lines to change one panel.
@@ -100,6 +100,7 @@ are declared in `tools/layers/rules.js` with the reasoning attached to each.
 | Preview as a runtime client | `editor/preview.js`, `preview/` | [ADR-0042](../decisions/ADR-0042-preview-is-a-runtime-client-addressed-by-id.md), [ADR-0071](../decisions/ADR-0071-a-preview-follows-all-three-models.md) |
 | Live channel to a Preview | `editor/live.js`, `preview/live.js` | [ADR-0044](../decisions/ADR-0044-one-folder-one-identity-and-a-live-channel.md) |
 | Export as a file before a URL | `editor/preview.js`, `preview/store.js` | [ADR-0066](../decisions/ADR-0066-a-game-is-a-file-before-it-is-a-url.md) |
+| Importing an exported file | `editor/project/import.js`, `editor/project/library.js` | [ADR-0073](../decisions/ADR-0073-an-exported-game-opens-back-up.md) |
 | Naming, wording, honesty in the UI | across the editor | [ADR-0048](../decisions/ADR-0048-a-property-is-named-the-way-it-is-read.md), [ADR-0049](../decisions/ADR-0049-an-identifier-is-read-aloud.md), [ADR-0054](../decisions/ADR-0054-say-what-is-true.md), [ADR-0072](../decisions/ADR-0072-a-warning-stops-nothing.md) |
 | Performance policy | `tools/bench-*.mjs` | [ADR-0064](../decisions/ADR-0064-measure-before-optimising-refuse-before-running.md) |
 

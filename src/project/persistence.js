@@ -232,6 +232,39 @@ export class PersistentResourceStore extends ResourceStore {
         return this.#serial(async () => this.#writeManifest(manifest));
     }
 
+    /**
+     * Fill an empty store with a whole project at once (ADR-0073 §3).
+     *
+     * THE MANIFEST LAST, because it is what makes a project exist: `listProjects()` reads
+     * manifests and nothing else, so an import interrupted halfway never appears as a project
+     * with pieces missing.
+     *
+     * @param {object} manifest - As `project.serialize()` produced it
+     * @param {object} payloads - ResourceId -> payload
+     * @returns {Promise<object>} The manifest that was stored
+     */
+    restore(manifest, payloads) {
+        return this.#serial(async () => {
+            if (await this.#area.get(this.#manifestKey())) {
+                throw new Error(`PersistentResourceStore.restore: ${this.#project} already holds a project`);
+            }
+
+            try {
+                for (const { id } of manifest.resources) {
+                    if (globalThis.Object.hasOwn(payloads, id)) {
+                        await this.#area.put(this.#key(PAYLOAD, id), payloads[id]);
+                    }
+                }
+                return await this.#writeManifest(manifest);
+            } catch (error) {
+                // A full quota is the likely cause, so what was written is given back. The
+                // first failure is the one worth reporting, whatever the clean-up does.
+                await this.#clear().catch(() => {});
+                throw error;
+            }
+        });
+    }
+
     async #writeManifest(manifest) {
         const stored = {
             format: manifest?.format ?? MANIFEST_VERSION,
@@ -274,11 +307,13 @@ export class PersistentResourceStore extends ResourceStore {
 
     /** Remove every trace of this project from the area. */
     destroy() {
-        return this.#serial(async () => {
-            for (const key of await this.#area.keys(`${this.#project}${SEPARATOR}`)) {
-                await this.#area.remove(key);
-            }
-        });
+        return this.#serial(() => this.#clear());
+    }
+
+    async #clear() {
+        for (const key of await this.#area.keys(`${this.#project}${SEPARATOR}`)) {
+            await this.#area.remove(key);
+        }
     }
 
     /**
@@ -297,13 +332,17 @@ export class PersistentResourceStore extends ResourceStore {
         return `${this.#project}${SEPARATOR}${kind}${SEPARATOR}${id}`;
     }
 
+    #manifestKey() {
+        return `${this.#project}${SEPARATOR}${MANIFEST}`;
+    }
+
     async #manifest() {
-        const stored = await this.#area.get(`${this.#project}${SEPARATOR}${MANIFEST}`);
+        const stored = await this.#area.get(this.#manifestKey());
         return stored ?? { format: MANIFEST_VERSION, id: this.#project, name: '', resources: [] };
     }
 
     async #save(manifest) {
-        await this.#area.put(`${this.#project}${SEPARATOR}${MANIFEST}`, manifest);
+        await this.#area.put(this.#manifestKey(), manifest);
     }
 }
 

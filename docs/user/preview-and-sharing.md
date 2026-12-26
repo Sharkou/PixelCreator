@@ -90,7 +90,8 @@ Creator game second.
 
 This file is:
 
-- your **backup**. It is the only copy of your project that is not inside one browser;
+- your **backup**. It is the only copy of your project that is not inside one browser, and
+  *Projects ▸ Import project…* opens it again;
 - your **distribution**. Put it on any static host and it is playable.
 
 ### Playing an exported file
@@ -104,8 +105,9 @@ The game client takes the bundle's location in the page's fragment:
 Host the file anywhere a browser can fetch it from, point that URL at it, and anyone with the
 link can play — with no editor anywhere near it.
 
-> **There is no import.** A `.pxgame.json` is played, not opened back into the editor. Keep
-> the file if you need the project to survive; the editor cannot currently read one back in.
+> **The file is the whole project, not a locked game.** Anyone who has it can open it in the
+> editor, with your scenes, graphs and images. See
+> [Importing and exporting](projects-and-scenes.md#importing-and-exporting).
 
 ## What does not exist yet
 

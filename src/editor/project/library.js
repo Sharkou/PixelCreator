@@ -16,9 +16,11 @@
 // and a browser that has none simply opens the most recently modified project instead.
 
 import { Project } from '../../project/project.js';
+import { createResourceId } from '../../project/resource.js';
 import { MemoryResourceStore } from '../../project/store.js';
 import { MemoryArea, PersistentResourceStore, listProjects } from '../../project/persistence.js';
 import { IndexedDbArea, available } from '../../project/indexeddb.js';
+import { ImportError, ImportIssue, readProjectFile } from './import.js';
 
 /** Where the last opened project's identity is remembered. */
 export const LAST_OPENED = 'pixel-creator:last-project';
@@ -116,6 +118,36 @@ export async function openLibrary({ area = null, onError = null } = {}) {
         },
 
         /**
+         * Add the project an exported file holds (ADR-0073).
+         *
+         * NOTHING THIS BROWSER HOLDS IS EVER REPLACED. A project that is not here comes back
+         * as itself; one that is becomes a copy, with an identity and a name of its own. Its
+         * resources keep theirs, since a store only ever looks them up inside one project.
+         *
+         * @param {string} text - The file's content
+         * @returns {Promise<{id: string, name: string}>} The project that was added
+         * @throws {ImportError} When the file cannot be opened or kept
+         */
+        importFile: async text => {
+            // OPENING IS A RELOAD, and a memory area does not survive one.
+            if (!persistent) throw new ImportError(ImportIssue.NOT_KEPT);
+
+            const { manifest, payloads } = await readProjectFile(text);
+
+            try {
+                const held = await listProjects(store);
+                const isCopy = held.some(entry => entry.id === manifest.id);
+                const id = isCopy ? createResourceId() : manifest.id;
+                const name = isCopy ? freeName(manifest.name, held) : manifest.name;
+
+                await new PersistentResourceStore(store, id).restore({ ...manifest, id, name }, payloads);
+                return { id, name };
+            } catch (error) {
+                throw new ImportError(ImportIssue.NOT_STORED, error);
+            }
+        },
+
+        /**
          * Open the last project, the newest one, or make one.
          *
          * THE ONE CALL A SHELL MAKES AT START-UP. Three answers in order of what a creator
@@ -171,6 +203,16 @@ async function openOne(area, id) {
     if (!manifest?.id || (manifest.resources ?? []).length === 0) return null;
 
     return { project: Project.deserialize(manifest, { store: resources }), store: resources, fresh: false };
+}
+
+/** The name a copy is listed under, so that two rows of the menu can be told apart. */
+function freeName(name, held) {
+    const base = name || 'Untitled Project';
+    const taken = new globalThis.Set(held.map(entry => entry.name));
+
+    let suffix = 2;
+    while (taken.has(`${base} ${suffix}`)) suffix++;
+    return `${base} ${suffix}`;
 }
 
 /**

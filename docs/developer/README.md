@@ -42,7 +42,7 @@ repository, they are written in English.
 | [architecture/RUNTIME.md](../architecture/RUNTIME.md) | The loop, rendering, domain modules |
 | [architecture/EDITOR.md](../architecture/EDITOR.md) | Editor modularity and UI |
 | [architecture/NETWORK.md](../architecture/NETWORK.md) | Protocol and server analysis — **describes the private Legacy server, not v2 code** |
-| [decisions/](../decisions/) | ADR-0001 … ADR-0072. Each records a decision that was *taken* |
+| [decisions/](../decisions/) | ADR-0001 … ADR-0073. Each records a decision that was *taken* |
 | [PROJECT_MEMORY.md](../PROJECT_MEMORY.md) | The index of all of the above, including the complete ADR register |
 
 ## Historical material — do not read as current
