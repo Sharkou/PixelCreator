@@ -113,8 +113,8 @@ settled here.
 | [0068](decisions/ADR-0068-a-level-is-painted-not-assembled.md) | A level is painted, not assembled |
 | [0069](decisions/ADR-0069-a-save-is-not-an-intention.md) | A save is not an intention |
 | [0070](decisions/ADR-0070-a-cutting-is-a-resource.md) | A cutting is a resource |
-| [0071](decisions/ADR-0071-un-apercu-suit-les-trois-modeles.md) | A preview follows all three models |
-| [0072](decisions/ADR-0072-un-avertissement-n-arrete-rien.md) | A warning stops nothing, and a wait has a ceiling |
+| [0071](decisions/ADR-0071-a-preview-follows-all-three-models.md) | A preview follows all three models |
+| [0072](decisions/ADR-0072-a-warning-stops-nothing.md) | A warning stops nothing, and a wait has a ceiling |
 
 ADR-0001 to 0015 accepted on 2026-08-12, including the `.px` execution mode (ADR-0009, Q7:
 interpreted); ADR-0016 and ADR-0017 on 2026-08-13; ADR-0018 to ADR-0024 on 2026-08-14;

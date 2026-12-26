@@ -57,7 +57,7 @@ Realistic classes of issue for a browser-only application with no backend:
 - a denial of service reachable from an ordinary project — beyond the node budget and the
   suspended-execution cap, which exist precisely to bound this
   ([ADR-0064](docs/decisions/ADR-0064-measure-before-optimising-refuse-before-running.md),
-  [ADR-0072](docs/decisions/ADR-0072-un-avertissement-n-arrete-rien.md));
+  [ADR-0072](docs/decisions/ADR-0072-a-warning-stops-nothing.md));
 - leaking anything from the host page into a preview, or vice versa.
 
 ### Out of scope
