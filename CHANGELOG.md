@@ -10,7 +10,7 @@ still evolving). The release process is documented in
 > **This file starts here, deliberately.** Pixel Creator v2 has had no tagged release yet, and
 > the 263 commits that built it are not being retro-fitted into invented release notes. The
 > implementation history is recorded where it actually happened: in the git log, in
-> [`docs/migration/MIGRATION_STATUS.md`](docs/migration/MIGRATION_STATUS.md), and in the 72
+> [`docs/migration/MIGRATION_STATUS.md`](docs/migration/MIGRATION_STATUS.md), and in the 73
 > [Architecture Decision Records](docs/PROJECT_MEMORY.md).
 
 ---
@@ -31,6 +31,12 @@ scripting with 77 nodes, custom components, resources (scenes, images, sounds, p
 animations, tilesets, folders), tilemap painting and collision, Canvas 2D rendering, physics,
 audio, per-document undo/redo, browser persistence with autosave, Play mode, Preview windows
 kept live, and export to a `.pxgame.json` bundle.
+
+### Added
+
+- **Import project…** in the *Projects* menu opens a `.pxgame.json` file back in the editor,
+  including files exported before this change. A project this browser already holds is copied,
+  never replaced ([ADR-0073](docs/decisions/ADR-0073-an-exported-game-opens-back-up.md)).
 
 ### Documentation
 

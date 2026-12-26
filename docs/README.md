@@ -55,7 +55,7 @@ Contribution workflow lives in [CONTRIBUTING.md](../CONTRIBUTING.md).
 ## Project memory (internal)
 
 The project keeps a second, deeper layer of documentation: the architecture specification,
-the **72 Architecture Decision Records**, the Legacy analysis and the migration history.
+the **73 Architecture Decision Records**, the Legacy analysis and the migration history.
 It is addressed to whoever is implementing the engine, and it is authoritative on design
 intent. *Internal* describes its audience, not its language: like every document in this
 repository, it is written in English.
@@ -67,7 +67,7 @@ repository, it is written in English.
 | [PROJECT.md](PROJECT.md) | What Pixel Creator is, its vocabulary, its scope |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | The v2 architecture specification |
 | [CONVENTIONS.md](CONVENTIONS.md) | Code and documentation rules |
-| [decisions/](decisions/) | ADR-0001 … ADR-0072 |
+| [decisions/](decisions/) | ADR-0001 … ADR-0073 |
 | [architecture/](architecture/) | Per-system detail: Core, Object, Components, Runtime, Editor, Network |
 | [development/](development/) | Development, testing and logging notes |
 | [migration/](migration/) | Legacy analysis, data-model audits, migration status |

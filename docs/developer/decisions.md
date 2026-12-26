@@ -1,6 +1,6 @@
 # Architecture decisions (ADRs)
 
-Pixel Creator keeps **72 Architecture Decision Records** in
+Pixel Creator keeps **73 Architecture Decision Records** in
 [`docs/decisions/`](../decisions/). They are the reason the codebase is coherent after a full
 rewrite, and they are the first thing to read when you are about to change something structural.
 

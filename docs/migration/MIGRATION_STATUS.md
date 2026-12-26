@@ -41,7 +41,7 @@ No file in `legacy/` has been modified.
 ### Verified state (2026-09-12)
 
 ```bash
-tools/test.sh                  # 2317 tests, 2317 passed (re-run 2026-12-26)
+tools/test.sh                  # 2327 tests, 2327 passed (re-run 2026-12-26)
 node tools/layers/run.js       # v2: 0 violations, 0 dead imports — legacy: 1 violation + 2 dead imports, tracked
 node tools/parity/run.js       # 39 identical, 0 problems
 node tools/check-css-literals.js
@@ -160,6 +160,7 @@ The following lines were in the table above and no longer are, because they exis
 | Subject | Where |
 |---|---|
 | The `ResourceStore` IndexedDB adapter | `project/persistence.js`, `project/indexeddb.js` (ADR-0065) |
+| Opening an exported file back in the Editor | `editor/project/import.js` (ADR-0073) |
 | Play / Pause / Stop in the Editor | `editor/transport.js` (ADR-0029) |
 | Prefab (Object → Project) | `core/prefab.js`, `project/prefabs.js` (ADR-0061) |
 | Sound import | `runtime/audio/`, the `audio → AudioSource` drop rule (ADR-0060) |

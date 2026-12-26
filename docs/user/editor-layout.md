@@ -39,7 +39,7 @@ From left to right:
 | **Pause** ⏸ | centre | Freeze the clock; the scene keeps drawing and stays editable |
 | **Stop** ⏹ | centre | Restore the scene exactly as Play found it |
 | Panel toggles | right | Show or hide **Hierarchy**, **Project**, **Timeline**, **Inspector** |
-| **Projects** (folder icon) | right | *New Project*, and the list of projects this browser holds |
+| **Projects** (folder icon) | right | *New Project*, *Import project…*, and the list of projects this browser holds |
 | **Preview** | right | Bundle the project and open it in its own window, with no editor around it |
 | **Share** | right | *Export game…* — writes a `.pxgame.json` file |
 | **Profile** | right | Reserved. It currently says *"Accounts are not built yet"* |

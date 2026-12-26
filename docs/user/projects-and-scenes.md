@@ -30,8 +30,8 @@ open, and the Projects menu says so: *"This browser is not keeping projects"*. T
 error you need to fix — but export your work before you close the tab.
 
 **Export is your backup.** *Share ▸ Export game…* writes the whole project to a
-`.pxgame.json` file you can keep anywhere. See
-[Preview and sharing](preview-and-sharing.md).
+`.pxgame.json` file you can keep anywhere, and *Projects ▸ Import project…* opens it again. See
+[Importing and exporting](#importing-and-exporting).
 
 ## Saving
 
@@ -51,9 +51,10 @@ The **Projects** button in the title bar (the folder icon) is the whole project 
 there is today:
 
 - **New Project** — starts a fresh project on the starter scene.
+- **Import project…** — opens a `.pxgame.json` file you exported earlier.
 - **Open** — the list of projects this browser holds; pick one.
 
-Choosing either reloads the page with that project open. There is no dashboard, no
+Each of them reloads the page with that project open. There is no dashboard, no
 thumbnails and no folders of projects yet.
 
 ## What a scene is
@@ -101,9 +102,14 @@ history stops at; Stop restores the scene as Play found it.
 |---|---|
 | **Bring assets in** | Drag files onto the Project panel, or use `+` / *More ▸ Import files…* |
 | **Take the game out** | *Share ▸ Export game…* → a `.pxgame.json` bundle |
+| **Bring a project back** | *Projects ▸ Import project…* → pick a `.pxgame.json` file |
 
-There is currently **no "import project" button**: a `.pxgame.json` file is played by the
-game client, not opened back into the editor. If you need the file to survive, keep the file.
+Importing works in any browser and on any machine, so it is also how you move a project from one
+computer to another.
+
+**An import never replaces a project you already have.** If the project is still in this browser,
+the file is added beside it as a copy, with a number after its name. If it is not, it comes back
+as it was when you exported it. Undo history is not part of the file.
 
 ## Next
 

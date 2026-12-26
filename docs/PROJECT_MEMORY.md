@@ -115,6 +115,7 @@ settled here.
 | [0070](decisions/ADR-0070-a-cutting-is-a-resource.md) | A cutting is a resource |
 | [0071](decisions/ADR-0071-a-preview-follows-all-three-models.md) | A preview follows all three models |
 | [0072](decisions/ADR-0072-a-warning-stops-nothing.md) | A warning stops nothing, and a wait has a ceiling |
+| [0073](decisions/ADR-0073-an-exported-game-opens-back-up.md) | An exported game opens back up |
 
 ADR-0001 to 0015 accepted on 2026-08-12, including the `.px` execution mode (ADR-0009, Q7:
 interpreted); ADR-0016 and ADR-0017 on 2026-08-13; ADR-0018 to ADR-0024 on 2026-08-14;

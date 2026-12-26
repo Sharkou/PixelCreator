@@ -3,7 +3,7 @@
 ## IMPLEMENTED — state as of 2026-09-12
 
 ```bash
-tools/test.sh                  # 2317 tests as of 2026-12-26 (node --test, zero dependencies)
+tools/test.sh                  # 2327 tests as of 2026-12-26 (node --test, zero dependencies)
 node tools/layers/run.js       # layer rules + dead imports
 node tools/parity/run.js       # 39 scenarios captured from Legacy
 node tools/check-css-literals.js

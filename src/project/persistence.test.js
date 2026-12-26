@@ -239,3 +239,35 @@ test('a read issued before a write still answers what was there', async () => {
 
     assert.deepEqual(await reading, { name: 'first' }, 'in call order, one at a time');
 });
+
+// --- a whole project at once ----------------------------------------------------------------
+
+test('restoring never writes over a project that is already there', async () => {
+    const area = new MemoryArea();
+    const project = new Project('My Game', { store: new PersistentResourceStore(area, 'proj_1') });
+    const made = furnish(project);
+    await project.store.saveManifest(project.serialize());
+
+    await assert.rejects(
+        () => new PersistentResourceStore(area, 'proj_1').restore(project.serialize(), { [made.image.id]: 'other' }),
+        /already holds a project/
+    );
+    assert.equal(await project.read(made.image.id), PNG);
+});
+
+test('a project being restored is not listed until all of it is there', async () => {
+    const area = new MemoryArea();
+    const source = new Project('My Game', { id: 'proj_1' });
+    const made = furnish(source);
+    const put = area.put.bind(area);
+    const listed = [];
+    area.put = async (key, value) => {
+        listed.push((await listProjects(area)).length);
+        await put(key, value);
+    };
+
+    await new PersistentResourceStore(area, 'proj_1').restore(source.serialize(), { [made.image.id]: PNG });
+
+    assert.deepEqual(listed, [0, 0], 'the payload, then the manifest');
+    assert.equal((await listProjects(area)).length, 1);
+});
