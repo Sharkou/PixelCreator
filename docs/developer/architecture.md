@@ -97,10 +97,10 @@ are declared in `tools/layers/rules.js` with the reasoning attached to each.
 | Drag and drop | `editor/dnd/` | [ADR-0026](../decisions/ADR-0026-drag-and-drop-and-px.md), [ADR-0037](../decisions/ADR-0037-a-drop-declares-and-configures.md), [ADR-0052](../decisions/ADR-0052-a-drop-may-ask-a-question.md) |
 | Reparenting policy | `editor/commands.js` | [ADR-0022](../decisions/ADR-0022-reparent-transform.md) |
 | Play mode and snapshots | `editor/transport.js` | [ADR-0029](../decisions/ADR-0029-transport-and-play-mode.md) |
-| Preview as a runtime client | `editor/preview.js`, `preview/` | [ADR-0042](../decisions/ADR-0042-preview-is-a-runtime-client-addressed-by-id.md), [ADR-0071](../decisions/ADR-0071-un-apercu-suit-les-trois-modeles.md) |
+| Preview as a runtime client | `editor/preview.js`, `preview/` | [ADR-0042](../decisions/ADR-0042-preview-is-a-runtime-client-addressed-by-id.md), [ADR-0071](../decisions/ADR-0071-a-preview-follows-all-three-models.md) |
 | Live channel to a Preview | `editor/live.js`, `preview/live.js` | [ADR-0044](../decisions/ADR-0044-one-folder-one-identity-and-a-live-channel.md) |
 | Export as a file before a URL | `editor/preview.js`, `preview/store.js` | [ADR-0066](../decisions/ADR-0066-a-game-is-a-file-before-it-is-a-url.md) |
-| Naming, wording, honesty in the UI | across the editor | [ADR-0048](../decisions/ADR-0048-a-property-is-named-the-way-it-is-read.md), [ADR-0049](../decisions/ADR-0049-an-identifier-is-read-aloud.md), [ADR-0054](../decisions/ADR-0054-say-what-is-true.md), [ADR-0072](../decisions/ADR-0072-un-avertissement-n-arrete-rien.md) |
+| Naming, wording, honesty in the UI | across the editor | [ADR-0048](../decisions/ADR-0048-a-property-is-named-the-way-it-is-read.md), [ADR-0049](../decisions/ADR-0049-an-identifier-is-read-aloud.md), [ADR-0054](../decisions/ADR-0054-say-what-is-true.md), [ADR-0072](../decisions/ADR-0072-a-warning-stops-nothing.md) |
 | Performance policy | `tools/bench-*.mjs` | [ADR-0064](../decisions/ADR-0064-measure-before-optimising-refuse-before-running.md) |
 
 The complete register is in [PROJECT_MEMORY.md](../PROJECT_MEMORY.md). **An ADR that is not in

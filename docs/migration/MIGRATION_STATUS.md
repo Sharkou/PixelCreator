@@ -41,7 +41,7 @@ No file in `legacy/` has been modified.
 ### Verified state (2026-09-12)
 
 ```bash
-tools/test.sh                  # 2300 tests, 2300 passed
+tools/test.sh                  # 2317 tests, 2317 passed (re-run 2026-12-26)
 node tools/layers/run.js       # v2: 0 violations, 0 dead imports — legacy: 1 violation + 2 dead imports, tracked
 node tools/parity/run.js       # 39 identical, 0 problems
 node tools/check-css-literals.js
